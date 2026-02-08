@@ -3,8 +3,8 @@ const router = express.Router();
 const AuditLog = require("../models/AuditLog");
 const { authMiddleware, allowRoles } = require("../middleware/auth");
 
-// Get all audit logs (Admin/Super Admin only)
-router.get("/", authMiddleware, allowRoles("admin", "super_admin"), async (req, res) => {
+// Get all audit logs (Super Admin only)
+router.get("/", authMiddleware, allowRoles("super_admin"), async (req, res) => {
     try {
         const { limit = 50, skip = 0, action, targetType } = req.query;
 

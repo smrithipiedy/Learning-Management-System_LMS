@@ -157,7 +157,7 @@ function AppShell() {
                     <CustomNavLink to="/organization" label="Settings" />
                   )}
 
-                  {(role === "admin" || role === "super_admin") && (
+                  {role === "super_admin" && (
                     <CustomNavLink to="/audit" label="Audit" />
                   )}
 
@@ -494,7 +494,7 @@ function AppShell() {
             path="/audit"
             element={
               <div className="p-4 md:p-8">
-                {(role === 'admin' || role === 'super_admin') ? (
+                {role === 'super_admin' ? (
                   <AuditLogs />
                 ) : (
                   <div className="p-20 text-center text-red-400 font-bold">Unauthorized</div>

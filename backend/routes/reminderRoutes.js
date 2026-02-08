@@ -1,3 +1,7 @@
+const express = require("express");
+const router = express.Router();
+const { authMiddleware, allowRoles } = require("../middleware/auth");
+const Enrollment = require("../models/Enrollment");
 const notificationService = require("../utils/notificationService");
 
 // @route   POST /api/reminders/assessments
